@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSV to Shopify Product Import Template Generator | Amazon Sellers SEO Tool</title>
+    <meta name="description" content="Generate SEO-optimized Shopify product CSV import templates for Amazon sellers. Includes meta tags, Etsy listing SEO fields, and Amazon product CSV validation. Free developer tool.">
+    <meta name="keywords" content="csv to shopify import, etsy listing seo, amazon product csv validator, shopify meta tags, developer tools seo, amazon sellers, etsy sellers, shopify sellers, csv tools, developer tools">
+    <meta name="author" content="CSV to Shopify Generator">
+    <link rel="canonical" href="https://csv2shopify.example.com">
+    <!-- Open Graph -->
+    <meta property="og:title" content="CSV to Shopify Product Import Template Generator">
+    <meta property="og:description" content="Generate SEO-optimized Shopify product CSV import templates for Amazon sellers. Includes meta tags, Etsy listing SEO fields, and Amazon product CSV validation.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://csv2shopify.example.com">
+    <meta property="og:image" content="https://csv2shopify.example.com/og-image.png">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="CSV to Shopify Product Import Template Generator">
+    <meta name="twitter:description" content="Generate SEO-optimized Shopify product CSV import templates for Amazon sellers. Includes meta tags, Etsy listing SEO fields, and Amazon product CSV validation.">
+    <meta name="twitter:image" content="https://csv2shopify.example.com/twitter-image.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            background: #f4f7fc;
+            color: #1a1a2e;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            padding: 30px 25px;
+        }
+        h1 {
+            font-size: 2rem;
+            color: #0f3460;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        h1 small {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #555;
+            background: #eef2f7;
+            padding: 4px 12px;
+            border-radius: 30px;
+        }
+        .subtitle {
+            color: #3a4a6b;
+            margin-bottom: 1.8rem;
+            font-size: 1.1rem;
+        }
+        .tool-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin: 25px 0;
+        }
+        @media (max-width: 700px) {
+            .tool-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .card {
+            background: #f9faff;
+            border: 1px solid #e0e6ef;
+            border-radius: 16px;
+            padding: 20px;
+        }
+        .card h2 {
+            font-size: 1.3rem;
+            color: #0f3460;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #dce3ec;
+            padding-bottom: 8px;
+        }
+        label {
+            font-weight: 600;
+            display: block;
+            margin: 12px 0 4px;
+            color: #2c3e50;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #ccd7e4;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            background: white;
+            transition: 0.2s;
+        }
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #0f3460;
+            box-shadow: 0 0 0 3px rgba(15,52,96,0.15);
+        }
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        .btn {
+            background: #0f3460;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 12px;
+            display: inline-block;
+        }
+        .btn:hover {
+            background: #1a4a7a;
+            transform: scale(1.02);
+        }
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #1a1a2e;
+            margin-left: 10px;
+        }
+        .btn-secondary:hover {
+            background: #d0d8e3;
+        }
+        .output-area {
+            background: #f0f4fa;
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 20px;
+            white-space: pre-wrap;
+            word-break: break-all;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            max-height: 400px;
+            overflow: auto;
+            border: 1px solid #dce3ec;
+        }
+        .meta-preview {
+            background: #fef9e7;
+            border-left: 4px solid #f1c40f;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-size: 0.9rem;
+        }
+        .ad-placeholder {
+            background: #f0f2f5;
+            border-radius: 12px;
+            padding: 18px;
+            text-align: center;
+            color: #4a5568;
+            border: 1px dashed #b0bed0;
+            margin: 25px 0 10px;
+        }
+        .ad-placeholder span {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        .affiliate-section {
+            background: #eef2f7;
+            border-radius: 16px;
+            padding: 20px;
+            margin: 25px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        .affiliate-item {
+            background: white;
+            border-radius: 12px;
+            padding: 14px 20px;
+            flex: 1 1 180px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .affiliate-item a {
+            color: #0f3460;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .affiliate-item a:hover {
+            text-decoration: underline;
+        }
+        .privacy-note {
+            font-size: 0.8rem;
+            color: #6b7a8f;
+            background: #f4f6f9;
+            padding: 12px 18px;
+            border-radius: 30px;
+            margin-top: 25px;
+            text-align: center;
+        }
+        .footer-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+        .badge {
+            background: #e0e7ff;
+            color: #0f3460;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .inline-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .copy-btn {
+            background: transparent;
+            border: 1px solid #0f3460;
+            color: #0f3460;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-weight: 500;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        .copy-btn:hover {
+            background: #0f3460;
+            color: white;
+        }
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        hr {
+            border: none;
+            border-top: 1px solid #e0e6ef;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>
+            📦 CSV to Shopify Import Generator
+            <small>for Amazon Sellers</small>
+        </h1>
+        <div class="subtitle">Generate SEO-optimized Shopify product CSV templates with meta tags, Etsy &amp; Amazon fields. Validate your Amazon product CSV.</div>
+    </header>
+
+    <!-- Main Tool -->
+    <div class="tool-grid">
+        <!-- Left: Input -->
+        <div class="card">
+            <h2>🔧 Product Data</h2>
+            <form id="productForm">
+                <label for="productName">Product Title *</label>
+                <input type="text" id="productName" placeholder="e.g. Premium Bamboo Cutting Board" required>
+
+                <label for="productDesc">Description (short)</label>
+                <textarea id="productDesc" placeholder="Describe your product, key features..."></textarea>
+
+                <label for="price">Price ($)</label>
+                <input type="number" id="price" step="0.01" min="0" placeholder="29.99">
+
+                <label for="sku">SKU / Variant ID</label>
+                <input type="text" id="sku" placeholder="BAMBOO-CUT-001">
+
+                <label for="category">Category</label>
+                <select id="category">
+                    <option value="Home &amp; Kitchen">Home &amp; Kitchen</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Clothing">Clothing</option>
+                    <option value="Sports">Sports</option>
+                    <option value="Beauty">Beauty</option>
+                    <option value="Toys">Toys</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label for="tags">Tags (comma separated)</label>
+                <input type="text" id="tags" placeholder="bamboo, cutting board, eco-friendly">
+
+                <div class="inline-group" style="margin-top: 15px;">
+                    <button type="button" class="btn" id="generateBtn">⚡ Generate CSV Template</button>
+                    <button type="reset" class="btn btn-secondary">Reset</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Right: Output & Meta Preview -->
+        <div class="card">
+            <h2>📋 Generated CSV + SEO Fields</h2>
+            <div class="flex-between">
+                <span class="badge">Shopify-ready</span>
+                <button class="copy-btn" id="copyCsvBtn">📄 Copy CSV</button>
+            </div>
+            <div class="output-area" id="csvOutput">Click "Generate" to create your template.</div>
+
+            <div class="meta-preview" id="metaPreview">
+                <strong>🔍 SEO Meta Preview:</strong><br>
+                <span id="metaTitle">Title: —</span><br>
+                <span id="metaDescription">Description: —</span><br>
+                <span id="metaTags">Tags: —</span>
+            </div>
+
+            <!-- Amazon CSV Validator mini -->
+            <div style="margin-top: 18px; padding-top: 12px; border-top: 1px dashed #d0d8e3;">
+                <label for="amazonCsvInput" style="font-size:0.9rem;">🧪 Amazon Product CSV Validator (paste a line)</label>
+                <input type="text" id="amazonCsvInput" placeholder="SKU,Price,Quantity,...">
+                <button class="copy-btn" id="validateAmazonBtn" style="margin-top:6px;">Validate</button>
+                <span id="amazonValidationResult" style="margin-left:10px; font-size:0.85rem;"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ad Placeholder -->
+    <div class="ad-placeholder">
+        <span>📢 Ad Placeholder</span> — Promote your Shopify migration service or Amazon seller tool here. (300x250)
+    </div>
+
+    <!-- Affiliate / Resource Section -->
+    <div class="affiliate-section">
+        <div class="affiliate-item">
+            <a href="#" target="_blank" rel="noopener">📊 Shopify Export Guide</a>
+        </div>
+        <div class="affiliate-item">
+            <a href="#" target="_blank" rel="noopener">🏷️ Etsy SEO Checklist</a>
+        </div>
+        <div class="affiliate-item">
+            <a href="#" target="_blank" rel="noopener">📦 Amazon Seller Central</a>
+        </div>
+        <div class="affiliate-item">
+            <a href="#" target="_blank" rel="noopener">⚙️ Developer CSV Tools</a>
+        </div>
+    </div>
+
+    <!-- Privacy Note -->
+    <div class="privacy-note">
+        🔒 Privacy: Events may be counted anonymously for product improvement. No personal data collected.
+    </div>
+
+    <!-- Footer -->
+    <div class="footer-meta">
+        <span>🛠️ Built for Amazon sellers &amp; developers</span>
+        <span class="badge">v1.0 | SEO optimized</span>
+    </div>
+</div>
+
+<script>
+    (function() {
+        "use strict";
+
+        // DOM refs
+        const productName = document.getElementById('productName');
+        const productDesc = document.getElementById('productDesc');
+        const price = document.getElementById('price');
+        const sku = document.getElementById('sku');
+        const category = document.getElementById('category');
+        const tags = document.getElementById('tags');
+        const generateBtn = document.getElementById('generateBtn');
+        const csvOutput = document.getElementById('csvOutput');
+        const metaTitle = document.getElementById('metaTitle');
+        const metaDescription = document.getElementById('metaDescription');
+        const metaTags = document.getElementById('metaTags');
+        const copyBtn = document.getElementById('copyCsvBtn');
+        const amazonCsvInput = document.getElementById('amazonCsvInput');
+        const validateAmazonBtn = document.getElementById('validateAmazonBtn');
+        const amazonValidationResult = document.getElementById('amazonValidationResult');
+
+        // Helper: escape CSV field
+        function csvEscape(val) {
+            if (val === null || val === undefined) return '';
+            const str = String(val);
+            if (str.includes(',') || str.includes('"') || str.includes('\n')) {
+                return '"' + str.replace(/"/g, '""') + '"';
+            }
+            return str;
+        }
+
+        // Generate CSV
+        function generateCSV() {
+            const name = productName.value.trim();
+            if (!name) {
+                csvOutput.textContent = '⚠️ Please enter a product title.';
+                metaTitle.textContent = 'Title: —';
+                metaDescription.textContent = 'Description: —';
+                metaTags.textContent = 'Tags: —';
+                return;
+            }
+
+            const desc = productDesc.value.trim() || 'High-quality product for your needs.';
+            const pr = price.value.trim() || '0.00';
+            const skuVal = sku.value.trim() || 'SKU-' + Date.now();
+            const cat = category.value;
+            const tagStr = tags.value.trim() || 'general, product';
+
+            // Build SEO fields
+            const seoTitle = name + ' | Best ' + cat + ' for Amazon Sellers';
+            const seoDescription = desc.length > 160 ? desc.substring(0,157)+'...' : desc;
+            const seoTagString = tagStr.split(',').map(t => t.trim()).filter(Boolean).join(', ');
+
+            // Update meta preview
+            metaTitle.textContent = 'Title: ' + seoTitle;
+            metaDescription.textContent = 'Description: ' + seoDescription;
+            metaTags.textContent = 'Tags: ' + seoTagString;
+
+            // Build CSV rows (Shopify standard columns + extra SEO)
+            const headers = [
+                'Handle', 'Title', 'Body (HTML)', 'Vendor', 'Type', 'Tags',
+                'Published', 'Option1 Name', 'Option1 Value', 'Variant SKU',
+                'Variant Price', 'Variant Compare At Price', 'Variant Requires Shipping',
+                'Variant Taxable', 'SEO Title', 'SEO Description'
+            ];
+
+            const handle = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') + '-' + skuVal.toLowerCase().replace(/[^a-z0-9]/g, '');
+            const bodyHtml = `<p>${desc}</p><p><strong>Category:</strong> ${cat}</p>`;
+            const vendor = 'Amazon Seller';
+            const type = cat;
+            const tagsCsv = seoTagString;
+            const published = 'TRUE';
+            const option1Name = 'Title';
+            const option1Value = 'Default';
+            const variantSku = skuVal;
+            const variantPrice = pr;
+            const comparePrice = '';
+            const requiresShipping = 'TRUE';
+            const taxable = 'TRUE';
+            const seoTitleCsv = seoTitle;
+            const seoDescCsv = seoDescription;
+
+            const row = [
+                handle, name, bodyHtml, vendor, type, tagsCsv,
+                published, option1Name, option1Value, variantSku,
+                variantPrice, comparePrice, requiresShipping, taxable,
+                seoTitleCsv, seoDescCsv
+            ].map(csvEscape).join(',');
+
+            const csvContent = headers.join(',') + '\n' + row;
+            csvOutput.textContent = csvContent;
+
+            // Report event
+            reportEvent('csv_generated', { productName: name, category: cat });
+
+            return csvContent;
+        }
+
+        // Copy CSV
+        function copyCSV() {
+            const text = csvOutput.textContent;
+            if (!text || text.startsWith('⚠️') || text.startsWith('Click')) {
+                alert('Generate a CSV first.');
+                return;
+            }
+            navigator.clipboard.writeText(text).then(() => {
+                alert('CSV copied to clipboard!');
+                reportEvent('csv_copied', { length: text.length });
+            }).catch(() => {
+                alert('Failed to copy. Please manually select and copy.');
+            });
+        }
+
+        // Amazon CSV Validator (simple)
+        function validateAmazonCSV() {
+            const input = amazonCsvInput.value.trim();
+            if (!input) {
+                amazonValidationResult.textContent = '⚠️ Paste a line.';
+                return;
+            }
+            const parts = input.split(',');
+            if (parts.length < 3) {
+                amazonValidationResult.textContent = '❌ Too few fields (need SKU,Price,Quantity).';
+                reportEvent('amazon_validation_fail', { reason: 'too_few_fields' });
+                return;
+            }
+            const skuField = parts[0].trim();
+            const priceField = parseFloat(parts[1]);
+            const qtyField = parseInt(parts[2], 10);
+            if (!skuField) {
+                amazonValidationResult.textContent = '❌ SKU missing.';
+                reportEvent('amazon_validation_fail', { reason: 'sku_missing' });
+                return;
+            }
+            if (isNaN(priceField) || priceField <= 0) {
+                amazonValidationResult.textContent = '❌ Invalid price.';
+                reportEvent('amazon_validation_fail', { reason: 'invalid_price' });
+                return;
+            }
+            if (isNaN(qtyField) || qtyField < 0) {
+                amazonValidationResult.textContent = '❌ Invalid quantity.';
+                reportEvent('amazon_validation_fail', { reason: 'invalid_qty' });
+                return;
+            }
+            amazonValidationResult.textContent = '✅ Valid Amazon CSV line.';
+            reportEvent('amazon_validation_success', { sku: skuField });
+        }
+
+        // Report event function
+        window.reportEvent = function(name, payload) {
+            if (window.ORGANISM_METRICS_ENDPOINT && typeof window.ORGANISM_METRICS_ENDPOINT === 'string') {
+                try {
+                    const body = JSON.stringify({ event: name, payload: payload || {}, timestamp: new Date().toISOString() });
+                    fetch(window.ORGANISM_METRICS_ENDPOINT, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: body,
+                        keepalive: true
+                    }).catch(() => {});
+                } catch (e) {
+                    // silently fail
+                }
+            }
+        };
+
+        // Event listeners
+        generateBtn.addEventListener('click', generateCSV);
+        copyBtn.addEventListener('click', copyCSV);
+        validateAmazonBtn.addEventListener('click', validateAmazonCSV);
+
+        // Also allow Enter on amazon input
+        amazonCsvInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                validateAmazonCSV();
+            }
+        });
+
+        // Initial placeholder
+        csvOutput.textContent = 'Click "Generate" to create your template.';
+
+        // Report page view
+        reportEvent('page_view', { tool: 'csv2shopify' });
+    })();
+</script>
+
+<section data-organism-discovery="hub" style="margin:32px auto 20px;max-width:1040px;padding:16px;border-top:1px solid #d9e2ec;color:#475569;font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <strong style="display:block;color:#0f172a;margin-bottom:6px">More free browser tools</strong>
+  <p style="margin:0 0 8px">This page is part of an autonomous micro-tool network. Explore the live tool directory and related utilities.</p>
+  <p style="margin:0"><a href="https://kingms888.github.io/do-digital-organism-index/" style="color:#0f766e;font-weight:700">Open the tool directory</a> </p>
+</section>
+</body>
+</html>
